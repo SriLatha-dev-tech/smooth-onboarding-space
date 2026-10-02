@@ -22,7 +22,7 @@ export const Route = createFileRoute("/colors")({
     ],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(colorsQuery),
-  errorComponent: ({ error }) => <p className="p-10 text-destructive">{error.message}</p>,
+  errorComponent: ({ error }) => <p className="p-10 text-destructive">{(error as Error).message}</p>,
   notFoundComponent: () => <p className="p-10">Not found</p>,
   component: Colors,
 });

@@ -105,7 +105,7 @@ function ColorsAdmin() {
     qc.invalidateQueries({ queryKey: ["colors"] });
   };
   const update = async (id: string, patch: Record<string, string>) => {
-    const { error } = await supabase.from("colors").update(patch).eq("id", id);
+    const { error } = await supabase.from("colors").update(patch as never).eq("id", id);
     if (error) return toast.error(error.message);
     qc.invalidateQueries({ queryKey: ["colors"] });
   };
@@ -163,7 +163,7 @@ function PatternsAdmin() {
     qc.invalidateQueries({ queryKey: ["patterns"] });
   };
   const update = async (id: string, patch: Record<string, string | number>) => {
-    const { error } = await supabase.from("patterns").update(patch).eq("id", id);
+    const { error } = await supabase.from("patterns").update(patch as never).eq("id", id);
     if (error) return toast.error(error.message);
     qc.invalidateQueries({ queryKey: ["patterns"] });
   };
